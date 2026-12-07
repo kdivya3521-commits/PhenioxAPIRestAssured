@@ -8,8 +8,8 @@
 	<name>PhenioxAPITestAutomationFramework</name>
 	<description>PhenioxAPITestAutomationFramework</description>
 	<properties>
-		<maven.compiler.soure>11</maven.compiler.soure>
-		<maven.compiler.target>11</maven.compiler.target>
+		<maven.compiler.source>14</maven.compiler.source>
+		<maven.compiler.target>14</maven.compiler.target>
 	</properties>
 	<dependencies>
 		<!-- Source:
