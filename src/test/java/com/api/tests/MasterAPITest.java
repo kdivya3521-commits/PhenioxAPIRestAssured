@@ -14,7 +14,7 @@ import static io.restassured.RestAssured.*;
 
 public class MasterAPITest {
 	
-	@Test
+	@Test(priority = 4)
 	public void masterAPITest() {
 	   given().baseUri(getProperty("BASE_URI"))
 	          .header("Authorization",getToken(FD))

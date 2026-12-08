@@ -14,7 +14,7 @@ import io.restassured.http.Header;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 public class UserDetailsAPITest {
-	@Test
+	@Test(priority = 2)
 	public void userDetailsAPITest() {
 		
 		Header header = new Header("Authorization",AuthTokenProvider.getToken(Role.QC));

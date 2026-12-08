@@ -13,7 +13,7 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 
 public class LoginAPITest {
 	
-	@Test
+	@Test(priority = 1)
 	public void loginAPITest() {
 		UserDetails cred = new UserDetails("iamfd","password");
 		given().baseUri(getProperty("BASE_URI"))

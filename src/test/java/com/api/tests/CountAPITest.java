@@ -14,7 +14,7 @@ import static io.restassured.RestAssured.*;
 
 public class CountAPITest {
 	
-	@Test
+	@Test(priority = 3)
 	public void countAPITest() {
 		
 		given().baseUri(getProperty("BASE_URI"))
