@@ -16,6 +16,7 @@ on:
   schedule:
     - cron: 30 12 * * *
     - cron: 00 01 * * *
+    - cron: 30 01 * * *
   workflow_dispatch:
     inputs:
       env:
