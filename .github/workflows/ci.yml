@@ -29,5 +29,12 @@ jobs:
         cache: maven
     - name: Executing Test Automation Framework
       run: mvn clean test -DsuiteXmlFile=testng.xml -Denv=qa
+    - name: Upload a Build Artifact
+      if: always()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: Surefire report
+        path: target/surefire-reports/
+        retention-days: 10
 
     
