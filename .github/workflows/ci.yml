@@ -15,6 +15,7 @@ on:
     branches: [ "master" ]
   schedule:
     - cron: 30 12 * * *
+    - cron: 00 01 * * *
   workflow_dispatch:
     inputs:
       env:
