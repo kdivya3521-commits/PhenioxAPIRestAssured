@@ -6,6 +6,8 @@ import static org.hamcrest.Matchers.lessThan;
 import org.testng.annotations.Test;
 
 import com.api.pojos.UserDetails;
+import com.api.utils.SpecUtil;
+
 import static com.api.utils.ConfigManager.*;
 
 import io.restassured.http.ContentType;
@@ -16,21 +18,9 @@ public class LoginAPITest {
 	@Test(priority = 1)
 	public void loginAPITest() {
 		UserDetails cred = new UserDetails("iamfd","password");
-		given().baseUri(getProperty("BASE_URI"))
-				.and()
-				.contentType(ContentType.JSON)
-				.and()
-				.accept(ContentType.JSON)
-				.and()
-				.body(cred)
-				.log().uri()
-				.log().method()
-				.log().headers()
-				.log().body().
+		given().spec(SpecUtil.requestSpec(cred)).		
 		when().post("login").
-		then().log().all().statusCode(200)
-		      .time(lessThan(1000l))
-		      .and()
+		then().spec(SpecUtil.responseSpec_OK())
 		      .body("message",equalTo("Success"))
 		      .and()
 		      .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/LoginAPIResponseSchema.json"));
