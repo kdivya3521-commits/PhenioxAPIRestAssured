@@ -9,11 +9,12 @@ import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
 
 import com.api.constants.Role;
-import com.api.pojos.CreateJobPayload;
-import com.api.pojos.Customer;
-import com.api.pojos.CustomerAddress;
-import com.api.pojos.CustomerProduct;
-import com.api.pojos.Problems;
+import com.api.request.models.CreateJobPayload;
+import com.api.request.models.Customer;
+import com.api.request.models.CustomerAddress;
+import com.api.request.models.CustomerProduct;
+import com.api.request.models.Problems;
+import com.api.utils.DateTimeUtil;
 import com.api.utils.SpecUtil;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -25,7 +26,7 @@ public class CreateJOBAPITest {
 		
 		Customer customer = new Customer("Divyasai", "Kandiboina", "7780646703", "7789456789", "k.divya4521@gmail.com", "k.divya2521@gmail.com");
 		CustomerAddress  customeraddrss= new CustomerAddress("Sri sai nagar", "Madhapur", "Ayyapa society", "hyderabad", "telanaganga", 534260, "hyderabad", "India");
-		CustomerProduct customerproduct = new CustomerProduct("2025-04-06T18:30:00.000Z", "13606636669557", "13606636669557", "13606636669557", "2025-04-06T18:30:00.000Z", 1, 1);
+		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "13606536699557", "13606536699557", "13606536699557", DateTimeUtil.getDataTimeDaysAgo(10), 1, 1);
 		Problems problems = new Problems(1, "Battery Issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);

@@ -3,7 +3,7 @@ package com.api.utils;
 import static io.restassured.RestAssured.given;
 
 import com.api.constants.Role;
-import com.api.pojos.UserDetails;
+import com.api.request.models.UserDetails;
 
 import io.restassured.http.ContentType;
 
