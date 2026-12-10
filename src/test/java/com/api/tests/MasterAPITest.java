@@ -3,6 +3,8 @@ package com.api.tests;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
 
+import com.api.utils.SpecUtil;
+
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 import static com.api.utils.AuthTokenProvider.*;
@@ -16,15 +18,9 @@ public class MasterAPITest {
 	
 	@Test(priority = 4)
 	public void masterAPITest() {
-	   given().baseUri(getProperty("BASE_URI"))
-	          .header("Authorization",getToken(FD))
-	          .contentType("")
-	          .log().uri()
-	          .log().headers()
-	          .log().method().
+	   given().spec(SpecUtil.requestSpecWithAuth(FD)).
 	   when().post("master").
-	   then().log().all().statusCode(200)
-	         .time(Matchers.lessThan(1000l))
+	   then().spec(SpecUtil.responseSpec_OK())
 	         .body("message",Matchers.equalTo("Success"))
 	         .body("data", Matchers.notNullValue())
 	         .body("data",Matchers.hasKey("mst_oem"))
@@ -40,13 +36,9 @@ public class MasterAPITest {
 	
 	@Test
 	public void masterAPIInvalidToken() {
-		 given().baseUri(getProperty("BASE_URI"))
-         .contentType("")
-         .log().uri()
-         .log().headers()
-         .log().method().
+		 given().spec(SpecUtil.requestSpec()).
          when().post("master").
-         then().log().all().statusCode(401);
+         then().spec(SpecUtil.responseSpec_TEXT(401));
 		
 	}
 

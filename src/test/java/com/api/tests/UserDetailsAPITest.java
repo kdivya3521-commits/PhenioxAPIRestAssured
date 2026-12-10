@@ -6,6 +6,7 @@ import org.testng.annotations.Test;
 
 import com.api.constants.Role;
 import com.api.utils.AuthTokenProvider;
+import com.api.utils.SpecUtil;
 
 import static com.api.utils.ConfigManager.*;
 
@@ -16,15 +17,10 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 public class UserDetailsAPITest {
 	@Test(priority = 2)
 	public void userDetailsAPITest() {
-		
-		Header header = new Header("Authorization",AuthTokenProvider.getToken(Role.QC));
-		
-		given().baseUri(getProperty("BASE_URI"))
-		       .header(header)
-		       .accept(ContentType.JSON).
+				
+		given().spec(SpecUtil.requestSpecWithAuth(Role.FD)).
 		when().get("userdetails").
-		then().log().all().statusCode(200)
-		      .time(Matchers.lessThan(1000l))
+		then().spec(SpecUtil.responseSpec_OK())
 		      .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/UserDetailsAPIResponseSchema.json"));
 		
 	}

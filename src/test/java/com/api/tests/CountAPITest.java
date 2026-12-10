@@ -3,6 +3,8 @@ package com.api.tests;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
 
+import com.api.utils.SpecUtil;
+
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 import static com.api.constants.Role.*;
@@ -17,18 +19,9 @@ public class CountAPITest {
 	@Test(priority = 3)
 	public void countAPITest() {
 		
-		given().baseUri(getProperty("BASE_URI"))
-		.and()
-		.header("Authorization",getToken(FD))
-		.log().uri()
-		.log().headers()
-		.log().method().
+		given().spec(SpecUtil.requestSpecWithAuth(FD)).
 		when().get("dashboard/count").
-		then().log().all()
-		.statusCode(200)
-		.and()
-		.time(Matchers.lessThan(1000l))
-		.and()
+		then().spec(SpecUtil.responseSpec_OK())
 		.body("message",Matchers.equalTo("Success"))
 		.body("data",Matchers.notNullValue())
 		.body("data.size()",Matchers.equalTo(3))
@@ -41,14 +34,9 @@ public class CountAPITest {
 	@Test
 	public void countAPITest_negativewithoutAuthToken() {
 		
-		given().baseUri(getProperty("BASE_URI"))
-		.and()
-		.log().uri()
-		.log().headers()
-		.log().method().
+		given().spec(SpecUtil.requestSpec()).
 		when().get("dashboard/count").
-		then().log().all()
-		.statusCode(401);
+		then().spec(SpecUtil.responseSpec_TEXT(401));
 		
 	}
 
