@@ -5,7 +5,7 @@ import static org.hamcrest.Matchers.lessThan;
 
 import org.testng.annotations.Test;
 
-import com.api.pojos.UserDetails;
+import com.api.request.models.UserDetails;
 import com.api.utils.SpecUtil;
 
 import static com.api.utils.ConfigManager.*;
