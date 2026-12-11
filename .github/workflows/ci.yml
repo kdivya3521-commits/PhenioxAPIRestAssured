@@ -50,7 +50,7 @@ jobs:
       id: Default
       run: |
             echo "suiteXmlFile=${{ github.event.inputs.suiteXmlFile || 'testng.xml'}}" >> $GITHUB_OUTPUT
-            echo "env=${{ github.event.inputs.env || 'qa'}} >> $GITHUB_OUTPUT
+            echo "env=${{ github.event.inputs.env || 'qa'}}" >> $GITHUB_OUTPUT
     
     - name: Executing Test Automation Framework
       run: mvn clean test -DsuiteXmlFile="${{ steps.Default.outputs.suiteXmlFile}}" -Denv="${{ steps.Default.outputs.env}}"
