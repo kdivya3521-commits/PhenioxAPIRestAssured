@@ -15,7 +15,7 @@ import io.restassured.http.Header;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 public class UserDetailsAPITest {
-	@Test(priority = 2)
+	@Test(description="Verifying the UserDetailsAPI is workign file", groups= {"api","regression","smoke"})
 	public void userDetailsAPITest() {
 				
 		given().spec(SpecUtil.requestSpecWithAuth(Role.FD)).

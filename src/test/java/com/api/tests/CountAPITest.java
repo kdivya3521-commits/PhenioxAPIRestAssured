@@ -16,7 +16,7 @@ import static io.restassured.RestAssured.*;
 
 public class CountAPITest {
 	
-	@Test(priority = 3)
+	@Test(description="Verifying the count APITest response",groups= {"api","regression","smoke"})
 	public void countAPITest() {
 		
 		given().spec(SpecUtil.requestSpecWithAuth(FD)).

@@ -1,4 +1,4 @@
-package com.api.tests;
+package com.api.constants;
 
 public enum Model {
 	
