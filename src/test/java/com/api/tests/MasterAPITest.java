@@ -16,7 +16,7 @@ import static io.restassured.RestAssured.*;
 
 public class MasterAPITest {
 	
-	@Test(priority = 4)
+	@Test(description="Verifying the Master API giving correct response",groups= {"api","regression","smoke"})
 	public void masterAPITest() {
 	   given().spec(SpecUtil.requestSpecWithAuth(FD)).
 	   when().post("master").
@@ -34,7 +34,7 @@ public class MasterAPITest {
 	     
 	}
 	
-	@Test
+	@Test(description="Verifying if Master API is giving status code for invalid token",groups= {"api","regression","smoke"})
 	public void masterAPIInvalidToken() {
 		 given().spec(SpecUtil.requestSpec()).
          when().post("master").

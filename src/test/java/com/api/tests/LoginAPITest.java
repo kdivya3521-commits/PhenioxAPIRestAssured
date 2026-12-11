@@ -1,24 +1,28 @@
 package com.api.tests;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.lessThan;
 
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.api.request.models.UserDetails;
 import com.api.utils.SpecUtil;
 
-import static com.api.utils.ConfigManager.*;
-
-import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 public class LoginAPITest {
 	
-	@Test(priority = 1)
+	
+	private UserDetails userDetails;
+	
+	@BeforeMethod(description="Creating payload for the Login API")
+	public void setup() {
+		userDetails= new UserDetails("iamfd","password");
+	}
+	
+	@Test(description="Verifying the LoginAPI with FD",groups = {"api","regression","smoke"})
 	public void loginAPITest() {
-		UserDetails cred = new UserDetails("iamfd","password");
-		given().spec(SpecUtil.requestSpec(cred)).		
+		given().spec(SpecUtil.requestSpec(userDetails)).		
 		when().post("login").
 		then().spec(SpecUtil.responseSpec_OK())
 		      .body("message",equalTo("Success"))
