@@ -15,7 +15,7 @@ public class LoginAPITest {
 	
 	private UserDetails userDetails;
 	
-	@BeforeMethod(description="Creating payload for the Login API")
+	@BeforeMethod(description="Creating reqpayload for the Login API")
 	public void setup() {
 		userDetails= new UserDetails("iamfd","password");
 	}
