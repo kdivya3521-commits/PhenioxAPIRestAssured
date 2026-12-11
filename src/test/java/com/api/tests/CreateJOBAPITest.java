@@ -8,7 +8,13 @@ import java.util.List;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
 
+import com.api.constants.OEM;
+import com.api.constants.Platform;
+import com.api.constants.Problem;
+import com.api.constants.Product;
 import com.api.constants.Role;
+import com.api.constants.ServiceLocation;
+import com.api.constants.Warrenty;
 import com.api.request.models.CreateJobPayload;
 import com.api.request.models.Customer;
 import com.api.request.models.CustomerAddress;
@@ -26,11 +32,11 @@ public class CreateJOBAPITest {
 		
 		Customer customer = new Customer("Divyasai", "Kandiboina", "7780646703", "7789456789", "k.divya4521@gmail.com", "k.divya2521@gmail.com");
 		CustomerAddress  customeraddrss= new CustomerAddress("Sri sai nagar", "Madhapur", "Ayyapa society", "hyderabad", "telanaganga", 534260, "hyderabad", "India");
-		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "13606536699557", "13606536699557", "13606536699557", DateTimeUtil.getDataTimeDaysAgo(10), 1, 1);
-		Problems problems = new Problems(1, "Battery Issue");
+		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "13706536699557", "13706536699557", "13706536699557", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),Model.NEXUS_2_BLUE.getCode());
+		Problems problems = new Problems(Problem.POOR_BATTERY_LIFE.getCode(), "Battery Issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
-		CreateJobPayload createJobpayload = new CreateJobPayload(0, 2, 1, 1, customer, customeraddrss, customerproduct, problemsList);
+		CreateJobPayload createJobpayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(),Platform.FD.getCode(),Warrenty.IN_WARRENTY.getCode(),OEM.GOOGLE.getCode(), customer, customeraddrss, customerproduct, problemsList);
 		
 		
 		given().spec(SpecUtil.requestSpec(Role.FD, createJobpayload))
