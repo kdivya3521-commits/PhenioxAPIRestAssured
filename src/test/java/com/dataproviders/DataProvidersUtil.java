@@ -1,10 +1,15 @@
 package com.dataproviders;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 import org.testng.annotations.DataProvider;
 
+import com.api.request.models.CreateJobPayload;
 import com.api.utils.CSVReaderUtil;
+import com.api.utils.CreateJobBeanMapper;
+import com.dataproviders.api.bean.CreateJobBean;
 import com.dataproviders.api.bean.UserBean;
 
 public class DataProvidersUtil {
@@ -12,7 +17,25 @@ public class DataProvidersUtil {
 	@DataProvider(name="Login API Data Provider",parallel= true)
 	public static Iterator<UserBean> loginAPIDataProvider() {
 		
-		return CSVReaderUtil.loadCSV("TestData/LoginCred.csv");
+		return CSVReaderUtil.loadCSV("TestData/LoginCred.csv",UserBean.class);
+		
+	}
+	@DataProvider(name="Create Job API Data Provider",parallel =true)
+	public static Iterator<CreateJobPayload> createJOBAPIDataProvider() {
+		
+		Iterator<CreateJobBean> createJobBeanIterator =
+				CSVReaderUtil.loadCSV("TestData/CreateJOB.csv", CreateJobBean.class);
+		
+		List<CreateJobPayload> payLoadList = new ArrayList<CreateJobPayload>();
+		CreateJobBean tempBean;
+		CreateJobPayload payload;
+		while(createJobBeanIterator.hasNext()) {
+			tempBean= createJobBeanIterator.next();
+			payload=CreateJobBeanMapper.mapper(tempBean);
+			payLoadList.add(payload);
+		}
+		
+		return payLoadList.iterator();
 		
 	}
 
