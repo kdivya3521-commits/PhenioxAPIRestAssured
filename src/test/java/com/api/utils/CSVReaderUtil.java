@@ -16,21 +16,21 @@ public class CSVReaderUtil {
 		
 	}
 	
-	public static Iterator<UserBean> loadCSV(String pathOfCSVFile) {
+	public static <T>Iterator<T> loadCSV(String pathOfCSVFile,Class<T> bean) {
 		
 		InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathOfCSVFile);
 		InputStreamReader reader = new InputStreamReader(input);
 		CSVReader csvReader = new CSVReader(reader);
 		
-		CsvToBean<UserBean> csvToBean = new CsvToBeanBuilder(csvReader)
-				.withType(UserBean.class)
+		CsvToBean<T> csvToBean = new CsvToBeanBuilder(csvReader)
+				.withType(bean)
 				.withIgnoreEmptyLine(true)
 				.build();
 		
-		List<UserBean> userList =csvToBean.parse();
+		List<T> List =csvToBean.parse();
 		
-		Iterator<UserBean> userListIterator = userList.iterator();	 
-		return userListIterator;
+		Iterator<T> ListIterator = List.iterator();	 
+		return ListIterator;
 		
 	}
 	

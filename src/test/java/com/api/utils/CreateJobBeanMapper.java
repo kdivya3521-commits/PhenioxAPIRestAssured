@@ -1,0 +1,54 @@
+package com.api.utils;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.api.request.models.CreateJobPayload;
+import com.api.request.models.Customer;
+import com.api.request.models.CustomerAddress;
+import com.api.request.models.CustomerProduct;
+import com.api.request.models.Problems;
+import com.dataproviders.api.bean.CreateJobBean;
+
+public class CreateJobBeanMapper {
+
+	// We will giving the bean and it will create the payload for createAPI
+
+	private CreateJobBeanMapper() {
+
+	}
+
+	public static CreateJobPayload mapper(CreateJobBean bean) {
+		// Bean ---> CreateJobpayload Object!
+		int mst_service_location_id = Integer.parseInt(bean.getMst_service_location_id());
+		int mst_platform_id = Integer.parseInt(bean.getMst_platform_id());
+		int mst_warrenty_status_id = Integer.parseInt(bean.getMst_warrenty_status_id());
+		int mst_oem_id = Integer.parseInt(bean.getMst_oem_id());
+
+		Customer customer = new Customer(bean.getCustomer__first_name(), bean.getCustomer__last_name(),
+				bean.getCustomer__mobile_number(), bean.getCustomer__mobile_number_alt(), bean.getCustomer__email_id(),
+				bean.getCustomer__email_id_alt());
+
+		int customer_address__pincode = Integer.parseInt(bean.getCustomer_address__pincode());
+
+		CustomerAddress customerAddress = new CustomerAddress(bean.getCustomer_address__flat_number(),
+				bean.getCustomer_address__apartment_name(), bean.getCustomer_address__street_name(),
+				bean.getCustomer_address__landmark(), bean.getCustomer_address__area(), customer_address__pincode,
+				bean.getCustomer_address__country(), bean.getCustomer_address__state());
+
+		int product_id = Integer.parseInt(bean.getCustomer_product__product_id());
+		int mst_model_id = Integer.parseInt(bean.getCustomer_product__mst_model_id());
+		CustomerProduct customerProduct = new CustomerProduct(bean.getCustomer_product__dop(),
+				bean.getCustomer_product__serial_number(), bean.getCustomer_product__imei1(),
+				bean.getCustomer_product__imei2(), bean.getCustomer_product__popurl(), product_id, mst_model_id);
+
+		List<Problems> problemlist = new ArrayList<Problems>();
+		int id = Integer.parseInt(bean.getProblems__id());
+		Problems problems = new Problems(id, bean.getProblems__remark());
+		problemlist.add(problems);
+		CreateJobPayload payload = new CreateJobPayload(mst_service_location_id, mst_platform_id,
+				mst_warrenty_status_id, mst_oem_id, customer, customerAddress, customerProduct, problemlist);
+		return payload;
+	}
+
+}
