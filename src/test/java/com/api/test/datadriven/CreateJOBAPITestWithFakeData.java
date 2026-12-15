@@ -30,7 +30,7 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 public class CreateJOBAPITestWithFakeData {
 	
 	@Test(description="Verifying the CreateJOBAPITest response",
-			groups= {"api","regression","smoke"},
+			groups= {"api","regression","smoke","faker"},
 			dataProviderClass=com.dataproviders.DataProvidersUtil.class,
 			dataProvider="Create Job API Faker Data Provider")
 	public void createJOBAPITest(CreateJobPayload createJobpayload) {
