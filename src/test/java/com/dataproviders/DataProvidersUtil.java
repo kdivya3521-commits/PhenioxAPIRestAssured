@@ -9,6 +9,7 @@ import org.testng.annotations.DataProvider;
 import com.api.request.models.CreateJobPayload;
 import com.api.utils.CSVReaderUtil;
 import com.api.utils.CreateJobBeanMapper;
+import com.api.utils.FakerDataGenerator;
 import com.dataproviders.api.bean.CreateJobBean;
 import com.dataproviders.api.bean.UserBean;
 
@@ -37,6 +38,12 @@ public class DataProvidersUtil {
 		
 		return payLoadList.iterator();
 		
+	}
+	
+	@DataProvider(name="Create Job API Faker Data Provider",parallel =true)
+	public static Iterator<CreateJobPayload> createJOBAPIWithFakeDataProvider() {
+	Iterator<CreateJobPayload> payloaditerator=	FakerDataGenerator.generateFakeCreateJobdata(100);
+	return payloaditerator;
 	}
 
 }
