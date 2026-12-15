@@ -29,7 +29,7 @@ on:
       suiteXmlFile:
         description: "TestNG xml file"
         type: choice
-        options: [testng.xml,smoke.xml,sanity.xml]
+        options: [testng.xml,smoke.xml,sanity.xml,testng-data-driven.xml]
         default: testng.xml
         required: true
       
