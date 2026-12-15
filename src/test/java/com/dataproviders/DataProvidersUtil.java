@@ -56,5 +56,11 @@ public class DataProvidersUtil {
 		return JSONReaderUtil.loadJSON("TestData/LoginData.json",UserDetails[].class);
 		
 	}
+	
+	@DataProvider(name="CreateJob API JSON Data Provider",parallel= true)
+	public static Iterator<CreateJobPayload> createJOBAPIJSONDataProvider() {
+		return JSONReaderUtil.loadJSON("TestData/CreateJOBAPI.json",CreateJobPayload[].class);
+		
+	}
 
 }
