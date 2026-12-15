@@ -23,6 +23,8 @@ public class FakerDataGenerator {
 	private final static int MST_OEM_ID = 1;
 	private final static int PRODUCT_ID = 1;
 	private final static int MST_MODEL_ID = 1;
+	private final static int validProblemsArrayID[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 19, 20, 22,
+			24, 26, 27, 28, 29 };
 
 	private FakerDataGenerator() {
 
@@ -37,26 +39,34 @@ public class FakerDataGenerator {
 				MST_WARRENTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
 		return createJobPayload;
 	}
+
 	public static Iterator<CreateJobPayload> generateFakeCreateJobdata(int count) {
 		List<CreateJobPayload> createJobPayloadList = new ArrayList<CreateJobPayload>();
-		for(int i=1;i<=count;i++) {
-		Customer customer = generateCustomerData();
-		CustomerAddress customerAddress = generateCustomerAddressData();
-		CustomerProduct customerProduct = generateCustomerProductData();
-		List<Problems> problemsList = generateFakeProblemList();
-		CreateJobPayload createJobPayload = new CreateJobPayload(MST_SERVICE_LOCATION_ID, MST_PLATFORM_ID,
-				MST_WARRENTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
-		createJobPayloadList.add(createJobPayload);
+		for (int i = 1; i <= count; i++) {
+			Customer customer = generateCustomerData();
+			CustomerAddress customerAddress = generateCustomerAddressData();
+			CustomerProduct customerProduct = generateCustomerProductData();
+			List<Problems> problemsList = generateFakeProblemList();
+			CreateJobPayload createJobPayload = new CreateJobPayload(MST_SERVICE_LOCATION_ID, MST_PLATFORM_ID,
+					MST_WARRENTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
+			createJobPayloadList.add(createJobPayload);
 		}
 		return createJobPayloadList.iterator();
 	}
 
 	private static List<Problems> generateFakeProblemList() {
-		int id = random.nextInt(26) + 1;
-		String remark = faker.lorem().sentence(5);
-		Problems problems = new Problems(id, remark);
+		int count = random.nextInt(3) + 1;
+		int randomIndex;
+		String remark;
+		Problems problems;
 		List<Problems> problemList = new ArrayList<Problems>();
-		problemList.add(problems);
+
+		for (int i = 1; i <= count; i++) {
+			randomIndex = random.nextInt(validProblemsArrayID.length);
+			remark = faker.lorem().sentence(5);
+			problems = new Problems(validProblemsArrayID[randomIndex], remark);
+			problemList.add(problems);
+		}
 		return problemList;
 	}
 
