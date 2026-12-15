@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Pheniox Test Automation" verbose="1">
+  
+  <test name="Inwarrenty flow-data driven Test">
+    <classes>
+      <class name="com.api.test.datadriven.LoginAPIDataDrivenTest"/>
+      <class name="com.api.test.datadriven.CreateJOBAPITest"/>
+      <class name="com.api.test.datadriven.CreateJOBAPITestWithFakeData"/>
+    </classes>
+  </test>
+</suite>
