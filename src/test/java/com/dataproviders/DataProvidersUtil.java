@@ -7,9 +7,11 @@ import java.util.List;
 import org.testng.annotations.DataProvider;
 
 import com.api.request.models.CreateJobPayload;
+import com.api.request.models.UserDetails;
 import com.api.utils.CSVReaderUtil;
 import com.api.utils.CreateJobBeanMapper;
 import com.api.utils.FakerDataGenerator;
+import com.api.utils.JSONReaderUtil;
 import com.dataproviders.api.bean.CreateJobBean;
 import com.dataproviders.api.bean.UserBean;
 
@@ -47,6 +49,12 @@ public class DataProvidersUtil {
 		
 	Iterator<CreateJobPayload> payloaditerator=	FakerDataGenerator.generateFakeCreateJobdata(fakerCountInt);
 	return payloaditerator;
+	}
+	
+	@DataProvider(name="Login API JSON Data Provider",parallel= true)
+	public static Iterator<UserDetails> loginAPIJSONDataProvider() {
+		return JSONReaderUtil.loadJSON("TestData/LoginData.json",UserDetails[].class);
+		
 	}
 
 }
