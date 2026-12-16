@@ -10,6 +10,7 @@ import com.api.request.models.CreateJobPayload;
 import com.api.request.models.UserDetails;
 import com.api.utils.CSVReaderUtil;
 import com.api.utils.CreateJobBeanMapper;
+import com.api.utils.ExcelReaderUtil2;
 import com.api.utils.FakerDataGenerator;
 import com.api.utils.JSONReaderUtil;
 import com.dataproviders.api.bean.CreateJobBean;
@@ -60,6 +61,12 @@ public class DataProvidersUtil {
 	@DataProvider(name="CreateJob API JSON Data Provider",parallel= true)
 	public static Iterator<CreateJobPayload> createJOBAPIJSONDataProvider() {
 		return JSONReaderUtil.loadJSON("TestData/CreateJOBAPI.json",CreateJobPayload[].class);
+		
+	}
+	
+	@DataProvider(name="Login API Excel Data Provider",parallel= true)
+	public static Iterator<UserDetails> loginAPIExcelDataProvider() {
+		return ExcelReaderUtil2.loadExcelData("TestData/LoginData.xlsx");
 		
 	}
 
