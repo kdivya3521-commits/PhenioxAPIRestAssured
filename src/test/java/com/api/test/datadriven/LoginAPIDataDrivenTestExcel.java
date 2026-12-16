@@ -19,8 +19,8 @@ public class LoginAPIDataDrivenTestExcel {
 			groups = {"api","regression","smoke"},
 			dataProviderClass=com.dataproviders.DataProvidersUtil.class,
 			dataProvider="Login API Excel Data Provider")
-	public void loginAPITest(UserDetails userDetails) {
-		given().spec(SpecUtil.requestSpec(userDetails)).		
+	public void loginAPITest(UserBean userBean) {
+		given().spec(SpecUtil.requestSpec(userBean)).		
 		when().post("login").
 		then().spec(SpecUtil.responseSpec_OK())
 		      .body("message",equalTo("Success"))

@@ -1,0 +1,42 @@
+package com.api.utils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Iterator;
+import java.util.List;
+
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import com.poiji.bind.Poiji;
+
+public class ExcelReaderUtil3 {
+	
+	private ExcelReaderUtil3() {
+		
+	}
+
+	public static <T>Iterator<T> loadExcelData(String fileName,String sheetName,Class<T> clazz) {
+		XSSFWorkbook xssfworkbook;
+		XSSFSheet xssfsheet = null;
+		XSSFRow headerRow;
+
+		InputStream stream = Thread.currentThread().getContextClassLoader()
+				.getResourceAsStream(fileName);
+
+		try {
+			xssfworkbook = new XSSFWorkbook(stream);
+			xssfsheet = xssfworkbook.getSheet(sheetName);
+
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		List<T> dataList =Poiji.fromExcel(xssfsheet, clazz);
+		return dataList.iterator();
+		
+	}
+
+}
