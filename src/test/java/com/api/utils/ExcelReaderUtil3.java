@@ -20,7 +20,6 @@ public class ExcelReaderUtil3 {
 	public static <T>Iterator<T> loadExcelData(String fileName,String sheetName,Class<T> clazz) {
 		XSSFWorkbook xssfworkbook;
 		XSSFSheet xssfsheet = null;
-		XSSFRow headerRow;
 
 		InputStream stream = Thread.currentThread().getContextClassLoader()
 				.getResourceAsStream(fileName);
