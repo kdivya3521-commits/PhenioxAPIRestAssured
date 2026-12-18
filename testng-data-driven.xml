@@ -11,6 +11,7 @@
       <class name="com.api.test.datadriven.CreateJOBAPITestJson"/>
       <class name="com.api.test.datadriven.LoginAPIDataDrivenTestExcel"/>
       <class name="com.api.test.datadriven.CreateJOBAPITestExcel"/>
+      <class name="com.api.test.datadriven.CreateJOBAPITestDB"/>
     </classes>
   </test>
 </suite>
