@@ -9,6 +9,9 @@
       <class name="com.api.tests.CountAPITest"/>
       <class name="com.api.tests.MasterAPITest"/>
       <class name="com.api.tests.CreateJOBAPITest"/>
+      <class name="com.api.tests.CreateJOBAPIDBValidationTest"/>
+      <class name="com.api.tests.CreateJOBAPIDBValidationTestResponseDBModel"/>
+      <class name="com.api.tests.CreateJOBAPITestWithFakeData"/>    
     </classes>
   </test>
 </suite>
