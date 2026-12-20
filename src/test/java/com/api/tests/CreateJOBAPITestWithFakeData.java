@@ -2,32 +2,22 @@ package com.api.tests;
 
 import static io.restassured.RestAssured.given;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Random;
-
 import org.hamcrest.Matchers;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import com.api.constants.Model;
-import com.api.constants.OEM;
-import com.api.constants.Platform;
-import com.api.constants.Problem;
-import com.api.constants.Product;
 import com.api.constants.Role;
-import com.api.constants.ServiceLocation;
-import com.api.constants.Warrenty;
 import com.api.request.models.CreateJobPayload;
 import com.api.request.models.Customer;
-import com.api.request.models.CustomerAddress;
-import com.api.request.models.CustomerProduct;
-import com.api.request.models.Problems;
-import com.api.utils.DateTimeUtil;
 import com.api.utils.FakerDataGenerator;
 import com.api.utils.SpecUtil;
-import com.github.javafaker.Faker;
+import com.database.dao.CustomerAddressDao;
+import com.database.dao.CustomerDao;
+import com.database.dao.JobHeadDao;
+import com.database.model.CustomerAddressDBModel;
+import com.database.model.CustomerDBModel;
+import com.database.model.JOBHeadModel;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
 
@@ -44,13 +34,51 @@ public class CreateJOBAPITestWithFakeData {
 	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"})
 	public void createJOBAPITest() {
 		
-		given().spec(SpecUtil.requestSpec(Role.FD, createJobPayload))
+	int customerID =	given().spec(SpecUtil.requestSpec(Role.FD, createJobPayload))
 		.when().post("/job/create")
 		.then().spec(SpecUtil.responseSpec_OK())
 		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/CreateJOBAPIResponseSchema.json"))
 		.body("message",Matchers.equalTo("Job created successfully. "))
 		.body("data.mst_service_location_id", Matchers.equalTo(1))
-		.body("data.job_number", Matchers.startsWith("JOB_"));
+		.body("data.job_number", Matchers.startsWith("JOB_"))
+		.extract().jsonPath().getInt("data.tr_customer_id");
+		
+	     Customer expectedCustomerData = createJobPayload.customer();
+	     CustomerDBModel actualCustomerData = CustomerDao.getCustomerinfo(customerID);
+	     
+	     Assert.assertEquals(actualCustomerData.getFirst_name(), expectedCustomerData.first_name());
+	     Assert.assertEquals(actualCustomerData.getLast_name(), expectedCustomerData.last_name());
+	     Assert.assertEquals(actualCustomerData.getMobile_number(), expectedCustomerData.mobile_number());
+	     Assert.assertEquals(actualCustomerData.getMobile_number_alt(), expectedCustomerData.mobile_number_alt());
+	     Assert.assertEquals(actualCustomerData.getEmail_id(), expectedCustomerData.email_id());
+	     Assert.assertEquals(actualCustomerData.getEmail_id_alt(), expectedCustomerData.email_id_alt());
+	     
+	     CustomerAddressDBModel customerAddressDBMdoel=CustomerAddressDao.
+					getCustomerAddressData(actualCustomerData.getTr_customer_address_id());
+			
+			System.out.println(customerAddressDBMdoel);
+			
+			Assert.assertEquals(customerAddressDBMdoel.getFlat_number(),createJobPayload.customer_address().flat_number());
+			Assert.assertEquals(customerAddressDBMdoel.getApartment_name(),createJobPayload.customer_address().apartment_name());
+			Assert.assertEquals(customerAddressDBMdoel.getStreet_name(),createJobPayload.customer_address().street_name());
+			Assert.assertEquals(customerAddressDBMdoel.getLandmark(),createJobPayload.customer_address().landmark());
+			Assert.assertEquals(customerAddressDBMdoel.getArea(),createJobPayload.customer_address().area());
+			Assert.assertEquals(customerAddressDBMdoel.getPincode(),String.valueOf(createJobPayload.customer_address().pincode()));
+			Assert.assertEquals(customerAddressDBMdoel.getCountry(),createJobPayload.customer_address().country());
+			Assert.assertEquals(customerAddressDBMdoel.getState(),createJobPayload.customer_address().state());
+			
+			JOBHeadModel jobHeadData = JobHeadDao.getJobDetails(customerID);
+			
+			Assert.assertEquals(jobHeadData.mst_service_location_id(),createJobPayload.mst_service_location_id());
+			Assert.assertEquals(jobHeadData.mst_platform_id(),createJobPayload.mst_platform_id());
+			Assert.assertEquals(jobHeadData.mst_warrenty_status_id(),createJobPayload.mst_warrenty_status_id());
+			Assert.assertEquals(jobHeadData.mst_oem_id(),createJobPayload.mst_oem_id());
+
+
+
+
+
+
 		
 	}
 
