@@ -52,8 +52,8 @@ public class CreateJOBAPIDBValidationTest {
 				"k.divya2521@gmail.com");
 		customeraddrss = new CustomerAddress("Sri sai nagar", "Madhapur", "Ayyapa society", "hyderabad", "telanaganga",
 				534260, "hyderabad", "India");
-		customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "10028536602257", "10028536602257",
-				"10028536602257", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),
+		customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "11028536602257", "11028536602257",
+				"11028536602257", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),
 				Model.NEXUS_2_BLUE.getCode());
 		Problems problems = new Problems(Problem.POOR_BATTERY_LIFE.getCode(), "Battery Issue");
 		List<Problems> problemsList = new ArrayList<Problems>();

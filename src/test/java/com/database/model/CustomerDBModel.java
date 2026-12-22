@@ -1,10 +1,10 @@
 package com.database.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+//import lombok.AllArgsConstructor;
+//import lombok.Data;
 
-@AllArgsConstructor
-@Data 
+//@AllArgsConstructor
+//@Data 
 //Above are lombok annotations ,we need lombok installer along with maven dependecny right now im not doing it as mac is not supporting 
 public class CustomerDBModel {
 	
