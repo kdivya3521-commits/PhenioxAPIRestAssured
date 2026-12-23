@@ -1,7 +1,5 @@
 package com.api.tests;
 
-import static io.restassured.RestAssured.given;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +20,7 @@ import com.api.request.models.Customer;
 import com.api.request.models.CustomerAddress;
 import com.api.request.models.CustomerProduct;
 import com.api.request.models.Problems;
+import com.api.services.CreateJobService;
 import com.api.utils.DateTimeUtil;
 import com.api.utils.SpecUtil;
 
@@ -30,23 +29,24 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 public class CreateJOBAPITest {
 	
 	private CreateJobPayload createJobpayload;
+	private CreateJobService createJobService;
 	
-	@BeforeMethod(description ="Creating request payload for createJOBAPI")
+	@BeforeMethod(description ="Creating request payload for createJOBAPI and createing Jobservice")
 	public void setup() {
 		Customer customer = new Customer("Divyasai", "Kandiboina", "7780646703", "7789456789", "k.divya4521@gmail.com", "k.divya2521@gmail.com");
 		CustomerAddress  customeraddrss= new CustomerAddress("Sri sai nagar", "Madhapur", "Ayyapa society", "hyderabad", "telanaganga", 534260, "hyderabad", "India");
-		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "13706536639557", "13706536639557", "13706536639557", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),Model.NEXUS_2_BLUE.getCode());
+		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "12706536639557", "12706536639557", "12706536639557", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),Model.NEXUS_2_BLUE.getCode());
 		Problems problems = new Problems(Problem.POOR_BATTERY_LIFE.getCode(), "Battery Issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);
 		createJobpayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(),Platform.FD.getCode(),Warrenty.IN_WARRENTY.getCode(),OEM.GOOGLE.getCode(), customer, customeraddrss, customerproduct, problemsList);
+		createJobService = new CreateJobService();
 	}
 	
 	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"})
 	public void createJOBAPITest() {
 		
-		given().spec(SpecUtil.requestSpec(Role.FD, createJobpayload))
-		.when().post("/job/create")
+		createJobService.CreateJob(Role.FD, createJobpayload)
 		.then().spec(SpecUtil.responseSpec_OK())
 		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/CreateJOBAPIResponseSchema.json"))
 		.body("message",Matchers.equalTo("Job created successfully. "))

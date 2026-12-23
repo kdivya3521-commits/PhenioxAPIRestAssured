@@ -1,7 +1,5 @@
 package com.api.tests;
 
-import static io.restassured.RestAssured.given;
-
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -10,6 +8,7 @@ import org.testng.annotations.Test;
 import com.api.constants.Role;
 import com.api.request.models.CreateJobPayload;
 import com.api.request.models.Customer;
+import com.api.services.CreateJobService;
 import com.api.utils.FakerDataGenerator;
 import com.api.utils.SpecUtil;
 import com.database.dao.CustomerAddressDao;
@@ -24,18 +23,18 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 public class CreateJOBAPITestWithFakeData {
 	
 	private CreateJobPayload createJobPayload;
+	private CreateJobService createJobService;
 	
-	@BeforeMethod(description ="Creating request payload for createJOBAPI")
+	@BeforeMethod(description ="Creating request payload for createJOBAPI and creating Job servie instance")
 	public void setup() {
-     
-		
+     	
 		createJobPayload = FakerDataGenerator.generateFakeCreateJobdata();
+		createJobService = new CreateJobService();
 	}	
 	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"})
 	public void createJOBAPITest() {
 		
-	int customerID =	given().spec(SpecUtil.requestSpec(Role.FD, createJobPayload))
-		.when().post("/job/create")
+	int customerID =	createJobService.CreateJob(Role.FD, createJobPayload)
 		.then().spec(SpecUtil.responseSpec_OK())
 		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/CreateJOBAPIResponseSchema.json"))
 		.body("message",Matchers.equalTo("Job created successfully. "))
