@@ -1,7 +1,5 @@
 package com.api.tests;
 
-import static io.restassured.RestAssured.given;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +21,7 @@ import com.api.request.models.Customer;
 import com.api.request.models.CustomerAddress;
 import com.api.request.models.CustomerProduct;
 import com.api.request.models.Problems;
+import com.api.services.CreateJobService;
 import com.api.utils.DateTimeUtil;
 import com.api.utils.SpecUtil;
 import com.database.dao.CustomerAddressDao;
@@ -45,9 +44,11 @@ public class CreateJOBAPIDBValidationTest {
 	private Customer customer;
 	private CustomerAddress customeraddrss;
 	private CustomerProduct customerproduct;
+	private CreateJobService createJobService;
 
-	@BeforeMethod(description = "Creating request payload for createJOBAPI")
+	@BeforeMethod(description = "Creating request payload for createJOBAPI and creating Job service instance")
 	public void setup() {
+		createJobService = new CreateJobService();
 		customer = new Customer("Divyasai", "Kandiboina", "7780646703", "7789456789", "k.divya4521@gmail.com",
 				"k.divya2521@gmail.com");
 		customeraddrss = new CustomerAddress("Sri sai nagar", "Madhapur", "Ayyapa society", "hyderabad", "telanaganga",
@@ -66,7 +67,7 @@ public class CreateJOBAPIDBValidationTest {
 	@Test(description = "Verifying the CreateJOBAPITest response", groups = { "api", "regression", "smoke" })
 	public void createJOBAPITest() {
 
-		Response response = given().spec(SpecUtil.requestSpec(Role.FD, createJobpayload)).when().post("/job/create")
+		Response response = createJobService.CreateJob(Role.FD, createJobpayload)
 				.then().spec(SpecUtil.responseSpec_OK())
 				.body(JsonSchemaValidator
 						.matchesJsonSchemaInClasspath("Response-Schema/CreateJOBAPIResponseSchema.json"))

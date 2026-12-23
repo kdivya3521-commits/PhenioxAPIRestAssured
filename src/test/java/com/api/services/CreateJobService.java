@@ -1,0 +1,25 @@
+package com.api.services;
+
+import static io.restassured.RestAssured.given;
+
+import com.api.constants.Role;
+import com.api.request.models.CreateJobPayload;
+import com.api.utils.SpecUtil;
+
+import io.restassured.response.Response;
+
+public class CreateJobService {
+	private static final String CREATE_JOB_ENDPOINT ="/job/create";
+	private static final String SEARCH_JOB_ENDPOINT ="/job/search";
+	
+	public Response CreateJob(Role role,CreateJobPayload createJobpayload) {
+		return given().spec(SpecUtil.requestSpec(Role.FD, createJobpayload))
+		.when().post(CREATE_JOB_ENDPOINT);
+	}
+	
+	public Response SearchJob(Role role,Object payload) {
+		return given().spec(SpecUtil.requestSpec(Role.FD, payload))
+				.when().post(SEARCH_JOB_ENDPOINT);
+	}
+
+}
