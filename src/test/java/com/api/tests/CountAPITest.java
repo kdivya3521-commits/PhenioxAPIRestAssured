@@ -1,26 +1,27 @@
 package com.api.tests;
 
 import org.hamcrest.Matchers;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.api.constants.Role;
+import com.api.services.DashBoardService;
 import com.api.utils.SpecUtil;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
 
-import static com.api.constants.Role.*;
-import static com.api.utils.AuthTokenProvider.*;
-
-import static com.api.utils.ConfigManager.*;
-
-import static io.restassured.RestAssured.*;
-
 public class CountAPITest {
+	
+	private DashBoardService dashBoardService;
+	@BeforeMethod(description ="Creating DashBoard service instance")
+	public void setup() {
+		dashBoardService= new DashBoardService();
+	}
 	
 	@Test(description="Verifying the count APITest response",groups= {"api","regression","smoke"})
 	public void countAPITest() {
 		
-		given().spec(SpecUtil.requestSpecWithAuth(FD)).
-		when().get("dashboard/count").
+		dashBoardService.dashBoard(Role.FD).
 		then().spec(SpecUtil.responseSpec_OK())
 		.body("message",Matchers.equalTo("Success"))
 		.body("data",Matchers.notNullValue())
@@ -34,8 +35,7 @@ public class CountAPITest {
 	@Test
 	public void countAPITest_negativewithoutAuthToken() {
 		
-		given().spec(SpecUtil.requestSpec()).
-		when().get("dashboard/count").
+		dashBoardService.dashBoardWithNoAuthToken().
 		then().spec(SpecUtil.responseSpec_TEXT(401));
 		
 	}
