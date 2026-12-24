@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.request.models.CreateJobPayload;
 import com.api.request.models.Customer;
 import com.api.request.models.CustomerAddress;
@@ -25,12 +28,15 @@ public class FakerDataGenerator {
 	private final static int MST_MODEL_ID = 1;
 	private final static int validProblemsArrayID[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 19, 20, 22,
 			24, 26, 27, 28, 29 };
+	private static final Logger LOGGER = LogManager.getLogger(FakerDataGenerator.class);
+
 
 	private FakerDataGenerator() {
 
 	}
-
 	public static CreateJobPayload generateFakeCreateJobdata() {
+		LOGGER.info("Generating the fake data for create JOB");
+
 		Customer customer = generateCustomerData();
 		CustomerAddress customerAddress = generateCustomerAddressData();
 		CustomerProduct customerProduct = generateCustomerProductData();

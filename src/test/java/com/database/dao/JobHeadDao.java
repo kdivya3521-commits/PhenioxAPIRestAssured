@@ -5,11 +5,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DatabaseManager;
 import com.database.model.JOBHeadModel;
 
 public class JobHeadDao {
-	
+	private static final Logger LOGGER = LogManager.getLogger(JobHeadDao.class);
+
 	private static final String JOB_QUERY="""
 			SELECT * FROM tr_job_head where tr_customer_id =?
 			""";
@@ -20,6 +24,8 @@ public class JobHeadDao {
 	}
 	public static JOBHeadModel getJobDetails(int tr_customer_id) {
 		try {
+			LOGGER.info("Getting the DB Connection from DB Manager ");
+
 			connection=	DatabaseManager.getConnection();
 			PreparedStatement ps =connection.prepareStatement(JOB_QUERY);
 			ps.setInt(1, tr_customer_id);

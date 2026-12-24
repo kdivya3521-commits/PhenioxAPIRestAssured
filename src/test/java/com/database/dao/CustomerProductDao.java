@@ -5,10 +5,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DatabaseManager;
 import com.database.model.CustomerProductDBModel;
 
 public class CustomerProductDao {
+	private static final Logger LOGGER = LogManager.getLogger(CustomerProductDao.class);
+
 	private static final String PRODUCT_QUERY = """
 			SELECT * FROM tr_customer_product where id =?
 
@@ -22,6 +27,7 @@ public class CustomerProductDao {
 
 	public static CustomerProductDBModel getCustomerProductInfo(int productId) {
 		try {
+			LOGGER.info("Getting the DB Connection from DB Manager ");
 			connection = DatabaseManager.getConnection();
 			PreparedStatement ps = connection.prepareStatement(PRODUCT_QUERY);
 			ps.setInt(1, productId);

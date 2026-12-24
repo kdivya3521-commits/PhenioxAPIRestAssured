@@ -3,6 +3,9 @@ package com.database;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.utils.ConfigManager;
 import com.api.utils.EnvUtil;
 import com.api.utils.VaultDBConfig;
@@ -10,6 +13,8 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
 public class DatabaseManager {
+	private static final Logger LOGGER = LogManager.getLogger(DatabaseManager.class);
+
 	private static boolean isVaultUp = true;
 	//private static final String DB_URL = EnvUtil.getValue("DB_URL");
 	private static final String DB_URL = loadSecret("DB_URL");
@@ -43,14 +48,19 @@ public class DatabaseManager {
 
 			value = VaultDBConfig.getSecret(key);
 			if (value == null) {
-				System.err.println("Vault is down and some issue with vault");
+				//System.err.println("Vault is down and some issue with vault");
+				LOGGER.error("Vault is down and some issue with vault");
 				isVaultUp= false;
 			} else {
-				System.out.println("Reading value from Vault");
+				//System.out.println("Reading value from Vault");
+				LOGGER.info("Vault is down and some issue with vault");
+
 				return value;
 			}
 		}
-		System.out.println("Reading value form ENV");
+		//System.out.println("Reading value form ENV");
+		LOGGER.info("Reading value form ENV....");
+
 		value = EnvUtil.getValue(key);
 		return value;
 
@@ -59,6 +69,7 @@ public class DatabaseManager {
 	public static void initializePool() {
 		
 			if (hikariDataSource == null) {//First check which all the parallel threads will enter
+				LOGGER.warn("Database connection is not available...Creating HikariDataSource");
 				synchronized (DatabaseManager.class) {
 					if (hikariDataSource == null) {//only and only for the first Connection request
 						hikariConfig = new HikariConfig();
@@ -74,6 +85,8 @@ public class DatabaseManager {
 						hikariConfig.setPoolName(HIKARI_CP_POOL_NAME);
 						
 						hikariDataSource = new HikariDataSource(hikariConfig);
+						LOGGER.info("Hikari Data Source is created!");
+
 						
 					}
 				}
@@ -83,8 +96,11 @@ public class DatabaseManager {
 	
 	public static Connection getConnection() throws SQLException {
 		if (hikariDataSource == null) {
+			LOGGER.info("Initializing the Database Connection using HikarCP");
+
 			initializePool();
 		} else if (hikariDataSource.isClosed()) {
+			LOGGER.error("HIKARI DATA SOURCE IS CLOSED");
 			throw new SQLException("HIKARI DATA SOURCE IS CLOSED");
 		}
 
