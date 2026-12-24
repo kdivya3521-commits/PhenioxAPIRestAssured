@@ -2,6 +2,7 @@ package com.api.tests;
 import static org.hamcrest.Matchers.equalTo;
 
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.request.models.UserDetails;
@@ -9,8 +10,8 @@ import com.api.services.AuthService;
 import com.api.utils.SpecUtil;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.response.Response;
 
+@Listeners(com.listeners.APITestListener.class)
 public class LoginAPITest {
 	
 	
