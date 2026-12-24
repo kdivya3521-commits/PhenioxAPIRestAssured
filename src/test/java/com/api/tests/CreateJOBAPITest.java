@@ -35,7 +35,7 @@ public class CreateJOBAPITest {
 	public void setup() {
 		Customer customer = new Customer("Divyasai", "Kandiboina", "7780646703", "7789456789", "k.divya4521@gmail.com", "k.divya2521@gmail.com");
 		CustomerAddress  customeraddrss= new CustomerAddress("Sri sai nagar", "Madhapur", "Ayyapa society", "hyderabad", "telanaganga", 534260, "hyderabad", "India");
-		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "12706536639557", "12706536639557", "12706536639557", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),Model.NEXUS_2_BLUE.getCode());
+		CustomerProduct customerproduct = new CustomerProduct(DateTimeUtil.getDataTimeDaysAgo(10), "19706536639557", "19706536639557", "19706536639557", DateTimeUtil.getDataTimeDaysAgo(10), Product.NEXUS_2.getCode(),Model.NEXUS_2_BLUE.getCode());
 		Problems problems = new Problems(Problem.POOR_BATTERY_LIFE.getCode(), "Battery Issue");
 		List<Problems> problemsList = new ArrayList<Problems>();
 		problemsList.add(problems);

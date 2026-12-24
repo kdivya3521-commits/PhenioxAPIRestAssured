@@ -5,24 +5,32 @@ import static io.restassured.RestAssured.given;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.constants.Role;
 import com.api.request.models.UserDetails;
+import com.api.services.AuthService;
 
 import io.restassured.http.ContentType;
 
 public class AuthTokenProvider {
 
 	private static Map<Role, String> tokenCache = new ConcurrentHashMap<Role, String>();
+	private static final Logger LOGGER = LogManager.getLogger(AuthTokenProvider.class);
+
 
 	private AuthTokenProvider() {
 
 	}
 
 	public static String getToken(Role role) {
-
+		LOGGER.info("Checking the Token is cached or not for the role {}",role);
 		if (tokenCache.containsKey(role)) {
 			return tokenCache.get(role);
 		}
+		LOGGER.info("Token not found  for the role {},",role);
+
 		UserDetails userDetails = null;
 		if (role == Role.FD) {
 			userDetails = new UserDetails("iamfd", "password");
@@ -39,6 +47,7 @@ public class AuthTokenProvider {
 		String token = given().baseUri(ConfigManager.getProperty("BASE_URI")).contentType(ContentType.JSON)
 				.accept(ContentType.JSON).body(userDetails).when().post("login").then().extract().body().jsonPath()
 				.getString("data.token");
+		LOGGER.info("Caching  the Token  for the role {}",role);
 
 		tokenCache.put(role, token);
 		return token;

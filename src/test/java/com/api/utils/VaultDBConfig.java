@@ -2,6 +2,9 @@ package com.api.utils;
 
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.bettercloud.vault.Vault;
 import com.bettercloud.vault.VaultConfig;
 import com.bettercloud.vault.VaultException;
@@ -12,6 +15,8 @@ public class VaultDBConfig {
 	
 	private static VaultConfig vaultConfig;
 	private static Vault vault;
+	private static final Logger LOGGER = LogManager.getLogger(VaultDBConfig.class);
+
 	
 	private VaultDBConfig() {
 		
@@ -35,6 +40,7 @@ public class VaultDBConfig {
 			vault = new Vault(vaultConfig);
 		} catch (VaultException e) {
 			// TODO Auto-generated catch block
+			LOGGER.error("Couldnot connect value due to {}",e);
 			e.printStackTrace();
 		}
 	}
@@ -45,6 +51,7 @@ public class VaultDBConfig {
 		response =vault.logical().read("secret/phoenix/qa/database");
 		} catch (VaultException e) {
 			// TODO Auto-generated catch block
+			LOGGER.error("Couldnot connect value due to {}",e);
 			e.printStackTrace();
 			return null;
 

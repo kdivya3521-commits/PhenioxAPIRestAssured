@@ -7,10 +7,14 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DatabaseManager;
 import com.dataproviders.api.bean.CreateJobBean;
 
 public class CreateJobPayloadDataDao {
+	private static final Logger LOGGER = LogManager.getLogger(DatabaseManager.class);
 
 	private static final String SQL_QUERY = """
 			SELECT
@@ -65,8 +69,11 @@ public class CreateJobPayloadDataDao {
 		Statement statement;
 		ArrayList<CreateJobBean> CreateJobBeanList = new ArrayList<CreateJobBean>();
 		try {
+			LOGGER.info("Creating the DB Connection from DataBase Manager using HikarCP");
 			connection = DatabaseManager.getConnection();
 			statement = connection.createStatement();
+			LOGGER.info("Executing the query -{}",SQL_QUERY);
+
 			ResultSet resultset = statement.executeQuery(SQL_QUERY);
 			while (resultset.next()) {
 				CreateJobBean createJobBean = new CreateJobBean();
@@ -102,6 +109,8 @@ public class CreateJobPayloadDataDao {
 			}
 
 		} catch (SQLException e) {
+			LOGGER.error("SQL Exeception",e);
+
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}

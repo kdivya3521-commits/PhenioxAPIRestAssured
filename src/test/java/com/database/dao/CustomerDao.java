@@ -5,11 +5,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DatabaseManager;
 import com.database.model.CustomerDBModel;
 
 public class CustomerDao {
 //Executing the query for the tr_customer table! which will get the details of the customer!
+	private static final Logger LOGGER = LogManager.getLogger(CustomerDao.class);
 
 	private static final String CUSTOMER_DETAIL_QUERY = """
 			SELECT * FROM tr_customer where id = ?
@@ -23,6 +27,7 @@ public class CustomerDao {
 
 	public static CustomerDBModel getCustomerinfo(int customerId) {
 		try {
+			LOGGER.info("Getting the DB Connection from DB Manager ");
 			connection = DatabaseManager.getConnection();
 			PreparedStatement preparedStatement = connection.prepareStatement(CUSTOMER_DETAIL_QUERY);
 			preparedStatement.setInt(1, customerId);

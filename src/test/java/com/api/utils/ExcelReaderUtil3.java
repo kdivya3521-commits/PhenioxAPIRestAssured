@@ -5,6 +5,8 @@ import java.io.InputStream;
 import java.util.Iterator;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -12,17 +14,18 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import com.poiji.bind.Poiji;
 
 public class ExcelReaderUtil3 {
-	
+	private static final Logger LOGGER = LogManager.getLogger(ExcelReaderUtil3.class);
+
 	private ExcelReaderUtil3() {
-		
+
 	}
 
-	public static <T>Iterator<T> loadExcelData(String fileName,String sheetName,Class<T> clazz) {
+	public static <T> Iterator<T> loadExcelData(String fileName, String sheetName, Class<T> clazz) {
+		LOGGER.info("Reading the {} from the {}", sheetName, fileName);
 		XSSFWorkbook xssfworkbook;
 		XSSFSheet xssfsheet = null;
 
-		InputStream stream = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream(fileName);
+		InputStream stream = Thread.currentThread().getContextClassLoader().getResourceAsStream(fileName);
 
 		try {
 			xssfworkbook = new XSSFWorkbook(stream);
@@ -30,12 +33,15 @@ public class ExcelReaderUtil3 {
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
+			LOGGER.info("Cannnot read the sheet {}", sheetName);
 			e.printStackTrace();
 		}
-		
-		List<T> dataList =Poiji.fromExcel(xssfsheet, clazz);
+		LOGGER.info("Converting the sheet-{} to POJO class-{}", xssfsheet, clazz);
+
+		List<T> dataList = Poiji.fromExcel(xssfsheet, clazz);
+
 		return dataList.iterator();
-		
+
 	}
 
 }

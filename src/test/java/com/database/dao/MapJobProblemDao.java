@@ -5,10 +5,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DatabaseManager;
 import com.database.model.MapJobProblemModel;
 
 public class MapJobProblemDao {
+	
+	private static final Logger LOGGER = LogManager.getLogger(MapJobProblemDao.class);
 
 	private static final String PROBLEM_QUERY = """
 			SELECT * FROM map_job_problem mjp where tr_job_head_id =?;
@@ -22,6 +27,7 @@ public class MapJobProblemDao {
 
 	public static MapJobProblemModel getProductInfo(int productID) {
 		try {
+			LOGGER.info("Getting the DB Connection from DB Manager ");
 			connection = DatabaseManager.getConnection();
 			PreparedStatement ps = connection.prepareStatement(PROBLEM_QUERY);
 			ps.setInt(1, productID);

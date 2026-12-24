@@ -2,6 +2,9 @@ package com.api.services;
 
 import static io.restassured.RestAssured.given;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.constants.Role;
 import com.api.utils.SpecUtil;
 
@@ -10,8 +13,10 @@ import io.restassured.response.Response;
 public class UserService {
 	
 	private static final String USERDETAILS_ENDPOINT ="/userdetails";
+	private static final  Logger LOGGER = LogManager.getLogger(UserService.class);
 	
 	public Response userDetails(Role role) {
+		LOGGER.info("Making API request to the endpoint {},with Role {}",USERDETAILS_ENDPOINT,role);
 		Response response =given().spec(SpecUtil.requestSpecWithAuth(role)).
 		when().get(USERDETAILS_ENDPOINT);
 		return response;
