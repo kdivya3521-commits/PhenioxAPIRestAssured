@@ -3,6 +3,7 @@ package com.api.tests;
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constants.Role;
@@ -19,6 +20,7 @@ import com.database.model.CustomerDBModel;
 import com.database.model.JOBHeadModel;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
+@Listeners(com.listeners.APITestListener.class)
 
 public class CreateJOBAPITestWithFakeData {
 	
