@@ -6,6 +6,7 @@ import java.util.List;
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constants.Model;
@@ -38,6 +39,7 @@ import com.database.model.MapJobProblemModel;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
+@Listeners(com.listeners.APITestListener.class)
 
 public class CreateJOBAPIDBValidationTestResponseDBModel {
 
