@@ -3,7 +3,7 @@ package com.api.utils;
 import org.hamcrest.Matchers;
 
 import com.api.constants.Role;
-import com.api.request.models.UserDetails;
+import com.api.filters.SensitiveDataFilter;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -19,7 +19,7 @@ public class SpecUtil {
 	RequestSpecification requestSpecification =	new RequestSpecBuilder()
 		   .setBaseUri(ConfigManager.getProperty("BASE_URI"))
 		   .setContentType(ContentType.JSON)
-		   .setAccept(ContentType.JSON)
+		   .setAccept(ContentType.JSON)		   
 		   .log(LogDetail.URI)
 		   .log(LogDetail.METHOD)
 		   .log(LogDetail.HEADERS)
@@ -33,6 +33,7 @@ public class SpecUtil {
 		   .setContentType(ContentType.JSON)
 		   .setAccept(ContentType.JSON)
 		   .setBody(payload)
+		   .addFilter(new SensitiveDataFilter())
 		   .log(LogDetail.URI)
 		   .log(LogDetail.METHOD)
 		   .log(LogDetail.HEADERS)
