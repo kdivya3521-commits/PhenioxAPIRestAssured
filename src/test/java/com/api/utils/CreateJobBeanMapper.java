@@ -13,6 +13,8 @@ import com.api.request.models.CustomerProduct;
 import com.api.request.models.Problems;
 import com.dataproviders.api.bean.CreateJobBean;
 
+import io.qameta.allure.Step;
+
 public class CreateJobBeanMapper {
 
 	// We will giving the bean and it will create the payload for createAPI
@@ -22,6 +24,7 @@ public class CreateJobBeanMapper {
 	private CreateJobBeanMapper() {
 
 	}
+	@Step("Mapping Create Job Bean")
 
 	public static CreateJobPayload mapper(CreateJobBean bean) {
 		// Bean ---> CreateJobpayload Object!

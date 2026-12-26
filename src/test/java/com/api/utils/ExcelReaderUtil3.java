@@ -13,12 +13,16 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import com.poiji.bind.Poiji;
 
+import io.qameta.allure.Step;
+
 public class ExcelReaderUtil3 {
 	private static final Logger LOGGER = LogManager.getLogger(ExcelReaderUtil3.class);
 
 	private ExcelReaderUtil3() {
 
 	}
+	
+	@Step("Loading data form excel")
 
 	public static <T> Iterator<T> loadExcelData(String fileName, String sheetName, Class<T> clazz) {
 		LOGGER.info("Reading the {} from the {}", sheetName, fileName);

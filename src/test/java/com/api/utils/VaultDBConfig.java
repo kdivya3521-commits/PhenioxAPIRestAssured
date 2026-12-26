@@ -10,6 +10,8 @@ import com.bettercloud.vault.VaultConfig;
 import com.bettercloud.vault.VaultException;
 import com.bettercloud.vault.response.LogicalResponse;
 
+import io.qameta.allure.Step;
+
 public class VaultDBConfig {
 	
 	
@@ -44,7 +46,7 @@ public class VaultDBConfig {
 			e.printStackTrace();
 		}
 	}
-	
+	@Step("Rettriving the secrets from the Vault")
 	public static String getSecret(String key) {
 		LogicalResponse response = null;
 		try {

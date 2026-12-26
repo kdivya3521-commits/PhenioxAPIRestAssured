@@ -7,6 +7,8 @@ import java.util.Properties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import io.qameta.allure.Step;
+
 public class ConfigManager {
 	
 	private static Properties properties = new Properties();
@@ -53,7 +55,7 @@ public class ConfigManager {
 	private ConfigManager() {
 		
 	}
-	
+	@Step("Getting the property value fron the Config file")
 	public static String getProperty(String propertyName) {
 		return properties.getProperty(propertyName);
 	}

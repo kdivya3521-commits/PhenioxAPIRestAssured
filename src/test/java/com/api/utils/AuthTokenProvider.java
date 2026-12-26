@@ -12,6 +12,7 @@ import com.api.constants.Role;
 import com.api.request.models.UserDetails;
 import com.api.services.AuthService;
 
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 
 public class AuthTokenProvider {
@@ -23,6 +24,7 @@ public class AuthTokenProvider {
 	private AuthTokenProvider() {
 
 	}
+	@Step("Getting the Auth Token from AuthToken Provider")
 
 	public static String getToken(Role role) {
 		LOGGER.info("Checking the Token is cached or not for the role {}",role);
