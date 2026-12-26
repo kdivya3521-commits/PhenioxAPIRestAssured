@@ -9,9 +9,16 @@ import com.api.constants.Role;
 import com.api.services.MasterService;
 import com.api.utils.SpecUtil;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
 @Listeners(com.listeners.APITestListener.class)
-
+@Epic("Master Service")
+@Feature("Master Structure")
 public class MasterAPITest {
 	private MasterService masterService;
 
@@ -19,7 +26,9 @@ public class MasterAPITest {
 	public void setup() {
 		masterService = new MasterService();
 	}
-
+	@Story("Master API Test")
+	@Description("Verifying the Master API giving correct response")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description = "Verifying the Master API giving correct response", groups = { "api", "regression", "smoke" })
 	public void masterAPITest() {
 		masterService.masterDetails(Role.FD).then().spec(SpecUtil.responseSpec_OK())
@@ -32,7 +41,9 @@ public class MasterAPITest {
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/MasterAPIResponseShema.json"));
 
 	}
-
+	@Story("Master API Test")
+	@Description("Verifying if Master API is giving status code for invalid token")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description = "Verifying if Master API is giving status code for invalid token", groups = { "api",
 			"regression", "smoke" })
 	public void masterAPIInvalidToken() {

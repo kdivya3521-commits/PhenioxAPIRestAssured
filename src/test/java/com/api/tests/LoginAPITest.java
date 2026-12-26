@@ -9,9 +9,17 @@ import com.api.request.models.UserDetails;
 import com.api.services.AuthService;
 import com.api.utils.SpecUtil;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 @Listeners(com.listeners.APITestListener.class)
+@Epic("User Management")
+@Feature("Authentication via API")
 public class LoginAPITest {
 	
 	
@@ -23,6 +31,9 @@ public class LoginAPITest {
 		authService = new AuthService();
 	}
 	
+	@Story("Verify Login API is working with Role FD")
+	@Description("Checking Login API endpoint with FD Cred")
+	@Severity(SeverityLevel.BLOCKER)	
 	@Test(description="Verifying the LoginAPI with FD",groups = {"api","regression","smoke"})
 	public void loginAPITest() {
 		authService.login(userDetails).
