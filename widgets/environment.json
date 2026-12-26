@@ -1,0 +1,1 @@
+[{"values":["7.0.0-1024-azure"],"name":"OS_Version"},{"values":["Pheniox Test Automation framwork"],"name":"Project_Name"},{"values":["Linux"],"name":"System_OS"},{"values":["qa"],"name":"Env"},{"values":["17.0.21.1"],"name":"Java_Version"},{"values":["http://64.227.160.186:9000/v1"],"name":"Base_URI"}]
