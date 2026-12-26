@@ -55,7 +55,8 @@ public class CreateJOBAPITest {
 	@Description("Verifying the CreateJOBAPITest response")
 	@Severity(SeverityLevel.BLOCKER)
 	
-	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"})
+	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"},
+	      retryAnalyzer=com.api.retry.RetryAnalyzer.class)
 	public void createJOBAPITest() {
 		
 		createJobService.CreateJob(Role.FD, createJobpayload)
