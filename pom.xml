@@ -29,7 +29,7 @@
 						</allure.results.directory>
 					</systemPropertyVariables>
 					<argLine>
-					-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/1.9.27/aspectjweaver-1.9.27.jar"</argLine>
+						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/1.9.27/aspectjweaver-1.9.27.jar"</argLine>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -163,6 +163,13 @@
 			<artifactId>aspectjweaver</artifactId>
 			<version>1.9.27</version>
 			<scope>runtime</scope>
+		</dependency>
+		<!-- Source:
+		https://mvnrepository.com/artifact/io.qameta.allure/allure-rest-assured -->
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-rest-assured</artifactId>
+			<version>3.2.0</version>
 		</dependency>
 	</dependencies>
 </project>

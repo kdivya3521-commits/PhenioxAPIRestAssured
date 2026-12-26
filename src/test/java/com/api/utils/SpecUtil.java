@@ -6,9 +6,9 @@ import com.api.constants.Role;
 import com.api.filters.SensitiveDataFilter;
 
 import io.qameta.allure.Step;
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
-import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
@@ -22,6 +22,7 @@ public class SpecUtil {
 		RequestSpecification requestSpecification = new RequestSpecBuilder()
 				.setBaseUri(ConfigManager.getProperty("BASE_URI")).setContentType(ContentType.JSON)
 				.setAccept(ContentType.JSON).addFilter(new SensitiveDataFilter())
+				.addFilter(new AllureRestAssured())
 				// .log(LogDetail.URI)
 				// .log(LogDetail.METHOD)
 				// .log(LogDetail.HEADERS)
@@ -37,6 +38,7 @@ public class SpecUtil {
 		RequestSpecification requestSpecification = new RequestSpecBuilder()
 				.setBaseUri(ConfigManager.getProperty("BASE_URI")).setContentType(ContentType.JSON)
 				.setAccept(ContentType.JSON).setBody(payload).addFilter(new SensitiveDataFilter())
+				.addFilter(new AllureRestAssured())
 				// .log(LogDetail.URI)
 				// .log(LogDetail.METHOD)
 				// .log(LogDetail.HEADERS)
@@ -51,6 +53,7 @@ public class SpecUtil {
 				.setBaseUri(ConfigManager.getProperty("BASE_URI")).setContentType(ContentType.JSON)
 				.setAccept(ContentType.JSON).addHeader("Authorization", AuthTokenProvider.getToken(role))
 				.setBody(payload).addFilter(new SensitiveDataFilter())
+				.addFilter(new AllureRestAssured())
 				// .log(LogDetail.URI)
 				// .log(LogDetail.METHOD)
 				// .log(LogDetail.HEADERS)
@@ -66,6 +69,7 @@ public class SpecUtil {
 				.setBaseUri(ConfigManager.getProperty("BASE_URI")).setContentType(ContentType.JSON)
 				.setAccept(ContentType.JSON).addHeader("Authorization", AuthTokenProvider.getToken(role))
 				.addFilter(new SensitiveDataFilter())
+				.addFilter(new AllureRestAssured())
 				// .log(LogDetail.URI)
 				// .log(LogDetail.METHOD)
 				// .log(LogDetail.HEADERS)
