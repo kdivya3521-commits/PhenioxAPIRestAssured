@@ -16,6 +16,8 @@ import com.api.request.models.CustomerProduct;
 import com.api.request.models.Problems;
 import com.github.javafaker.Faker;
 
+import io.qameta.allure.Step;
+
 public class FakerDataGenerator {
 
 	private static Faker faker = new Faker(new Locale("en-IND"));
@@ -30,10 +32,12 @@ public class FakerDataGenerator {
 			24, 26, 27, 28, 29 };
 	private static final Logger LOGGER = LogManager.getLogger(FakerDataGenerator.class);
 
-
 	private FakerDataGenerator() {
 
 	}
+
+	@Step("Generating Fake CreateJob Payload")
+
 	public static CreateJobPayload generateFakeCreateJobdata() {
 		LOGGER.info("Generating the fake data for create JOB");
 
@@ -45,6 +49,8 @@ public class FakerDataGenerator {
 				MST_WARRENTY_STATUS_ID, MST_OEM_ID, customer, customerAddress, customerProduct, problemsList);
 		return createJobPayload;
 	}
+
+	@Step("Generating Fake CreateJob data")
 
 	public static Iterator<CreateJobPayload> generateFakeCreateJobdata(int count) {
 		List<CreateJobPayload> createJobPayloadList = new ArrayList<CreateJobPayload>();
@@ -59,6 +65,8 @@ public class FakerDataGenerator {
 		}
 		return createJobPayloadList.iterator();
 	}
+
+	@Step("Generating Fake Problem list")
 
 	private static List<Problems> generateFakeProblemList() {
 		int count = random.nextInt(3) + 1;
@@ -76,6 +84,8 @@ public class FakerDataGenerator {
 		return problemList;
 	}
 
+	@Step("Generating Fake Customer Product Data ")
+
 	private static CustomerProduct generateCustomerProductData() {
 
 		String dop = DateTimeUtil.getDataTimeDaysAgo(10);
@@ -86,6 +96,8 @@ public class FakerDataGenerator {
 				PRODUCT_ID, MST_MODEL_ID);
 		return customerProduct;
 	}
+
+	@Step("Generating Fake Customer Address Data")
 
 	private static CustomerAddress generateCustomerAddressData() {
 
@@ -102,6 +114,8 @@ public class FakerDataGenerator {
 				pincode, country, state);
 		return customerAddress;
 	}
+
+	@Step("Generating Fake Customer Data")
 
 	private static Customer generateCustomerData() {
 		String first_name = faker.name().firstName();

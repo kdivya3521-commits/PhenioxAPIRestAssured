@@ -19,8 +19,16 @@ import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
 import com.database.model.JOBHeadModel;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
 @Listeners(com.listeners.APITestListener.class)
+@Epic("Job Management")
+@Feature("Create Job ")
 
 public class CreateJOBAPITestWithFakeData {
 	
@@ -33,6 +41,9 @@ public class CreateJOBAPITestWithFakeData {
 		createJobPayload = FakerDataGenerator.generateFakeCreateJobdata();
 		createJobService = new CreateJobService();
 	}	
+	@Story("CreateJob API Test")
+	@Description("Verifying the CreateJOBAPITest response with Fake Data")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"})
 	public void createJOBAPITest() {
 		

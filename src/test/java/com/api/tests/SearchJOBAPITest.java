@@ -9,8 +9,16 @@ import com.api.constants.Role;
 import com.api.request.models.SearchJob;
 import com.api.services.CreateJobService;
 import com.api.utils.SpecUtil;
-@Listeners(com.listeners.APITestListener.class)
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+@Listeners(com.listeners.APITestListener.class)
+@Epic("Job Management")
+@Feature("Search Job ")
 public class SearchJOBAPITest {
 	
 	private CreateJobService createJobService;
@@ -22,6 +30,9 @@ public class SearchJOBAPITest {
 		createJobService= new CreateJobService();
 		searchJobPayload =new SearchJob(JOB_NUMBER);
 	}
+	@Story("Search Job API Test")
+	@Description("Verifying the SearchJob API Test")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description="Verifying the SearchJob API Test", groups= {"E2E","SMOKE","REGRESSION"})
 	public void searchJobAPITest() {
 		createJobService.SearchJob(Role.FD, searchJobPayload).

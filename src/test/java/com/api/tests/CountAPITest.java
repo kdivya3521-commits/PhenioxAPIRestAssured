@@ -9,8 +9,17 @@ import com.api.constants.Role;
 import com.api.services.DashBoardService;
 import com.api.utils.SpecUtil;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
+
 @Listeners(com.listeners.APITestListener.class)
+@Epic("Dash Board Management")
+@Feature("Count DashBoard")
 
 public class CountAPITest {
 	
@@ -20,6 +29,9 @@ public class CountAPITest {
 		dashBoardService= new DashBoardService();
 	}
 	
+	@Story("CountAPI Test")
+	@Description("Verifying the count APITest response")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description="Verifying the count APITest response",groups= {"api","regression","smoke"})
 	public void countAPITest() {
 		
@@ -34,6 +46,9 @@ public class CountAPITest {
 		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("Response-Schema/CountAPIResponseSchema.json"));
 				
 	}
+	@Story("CountAPI Test")
+	@Description("Verifying the count APITest response-countAPITest_negativewithoutAuthToken")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test
 	public void countAPITest_negativewithoutAuthToken() {
 		

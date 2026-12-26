@@ -25,9 +25,16 @@ import com.api.services.CreateJobService;
 import com.api.utils.DateTimeUtil;
 import com.api.utils.SpecUtil;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
 @Listeners(com.listeners.APITestListener.class)
-
+@Epic("Job Management")
+@Feature("Create Job ")
 public class CreateJOBAPITest {
 	
 	private CreateJobPayload createJobpayload;
@@ -44,6 +51,9 @@ public class CreateJOBAPITest {
 		createJobpayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(),Platform.FD.getCode(),Warrenty.IN_WARRENTY.getCode(),OEM.GOOGLE.getCode(), customer, customeraddrss, customerproduct, problemsList);
 		createJobService = new CreateJobService();
 	}
+	@Story("CreateJob API Test")
+	@Description("Verifying the CreateJOBAPITest response")
+	@Severity(SeverityLevel.BLOCKER)
 	
 	@Test(description="Verifying the CreateJOBAPITest response",groups= {"api","regression","smoke"})
 	public void createJOBAPITest() {

@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import io.github.cdimascio.dotenv.Dotenv;
+import io.qameta.allure.Step;
 
 public class EnvUtil {
 
@@ -19,6 +20,7 @@ public class EnvUtil {
 		LOGGER.info("Loading the .env file.....");
 		dotenv = Dotenv.load();
 	}
+	@Step("Retriving values form environment files")
 
 	public static String getValue(String varName) {
 		LOGGER.info("Reading the value of {} from env file",varName);

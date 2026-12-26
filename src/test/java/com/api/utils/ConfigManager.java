@@ -7,12 +7,14 @@ import java.util.Properties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import io.qameta.allure.Step;
+
 public class ConfigManager {
 	
 	private static Properties properties = new Properties();
 	private static String path ;
 	
-	private static String env;
+	public static String env;
 	private static final Logger LOGGER = LogManager.getLogger(ConfigManager.class);
 	static {
 		LOGGER.info("Reading env value passed from terminal");
@@ -53,7 +55,7 @@ public class ConfigManager {
 	private ConfigManager() {
 		
 	}
-	
+	@Step("Getting the property value fron the Config file")
 	public static String getProperty(String propertyName) {
 		return properties.getProperty(propertyName);
 	}

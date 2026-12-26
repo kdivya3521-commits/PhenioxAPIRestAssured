@@ -36,10 +36,17 @@ import com.database.model.CustomerProductDBModel;
 import com.database.model.JOBHeadModel;
 import com.database.model.MapJobProblemModel;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 @Listeners(com.listeners.APITestListener.class)
-
+@Epic("Job Management")
+@Feature("Create Job ")
 public class CreateJOBAPIDBValidationTest {
 
 	private CreateJobPayload createJobpayload;
@@ -65,7 +72,9 @@ public class CreateJOBAPIDBValidationTest {
 				Warrenty.IN_WARRENTY.getCode(), OEM.GOOGLE.getCode(), customer, customeraddrss, customerproduct,
 				problemsList);
 	}
-
+	@Story("CreateJob API Test")
+	@Description("Verifying the CreateJOBAPITest response")
+	@Severity(SeverityLevel.BLOCKER)
 	@Test(description = "Verifying the CreateJOBAPITest response", groups = { "api", "regression", "smoke" })
 	public void createJOBAPITest() {
 

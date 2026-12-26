@@ -13,6 +13,8 @@ import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
 
+import io.qameta.allure.Step;
+
 public class CSVReaderUtil {
 	private static final Logger LOGGER = LogManager.getLogger(CSVReaderUtil.class);
 
@@ -20,7 +22,8 @@ public class CSVReaderUtil {
 	private CSVReaderUtil(){
 		
 	}
-	
+	@Step("Loading data form CSV")
+
 	public static <T>Iterator<T> loadCSV(String pathOfCSVFile,Class<T> bean) {
 		LOGGER.info("Reading the csv from the path {}",pathOfCSVFile);
 		InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathOfCSVFile);

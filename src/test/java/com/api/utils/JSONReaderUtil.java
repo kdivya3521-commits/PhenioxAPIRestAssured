@@ -8,10 +8,12 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import io.qameta.allure.Step;
 import tools.jackson.databind.ObjectMapper;
 
 public class JSONReaderUtil {
 	private static final Logger LOGGER = LogManager.getLogger(JSONReaderUtil.class);
+	@Step("Loading data form Json")
 
 	public static <T> Iterator<T> loadJSON(String fileName, Class<T[]> clazz) {
 		LOGGER.info("Reading the file -{}", fileName);
