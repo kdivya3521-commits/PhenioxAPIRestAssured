@@ -25,7 +25,7 @@ public class AuthTokenFilter implements Filter{
 
         if (response.getStatusCode() == 401) {
             String freshToken = AuthTokenProvider.refreshToken(role);
-            requestSpec.replaceHeader("Authorization", "Bearer " + freshToken);
+            requestSpec.replaceHeader("Authorization",freshToken);
             response = ctx.next(requestSpec, responseSpec);
         }
 
