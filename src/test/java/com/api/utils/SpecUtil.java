@@ -3,6 +3,7 @@ package com.api.utils;
 import org.hamcrest.Matchers;
 
 import com.api.constants.Role;
+import com.api.filters.AuthTokenFilter;
 import com.api.filters.SensitiveDataFilter;
 
 import io.qameta.allure.Step;
@@ -51,8 +52,10 @@ public class SpecUtil {
 	public static RequestSpecification requestSpec(Role role, Object payload) {
 		RequestSpecification requestSpecification = new RequestSpecBuilder()
 				.setBaseUri(ConfigManager.getProperty("BASE_URI")).setContentType(ContentType.JSON)
-				.setAccept(ContentType.JSON).addHeader("Authorization", AuthTokenProvider.getToken(role))
-				.setBody(payload).addFilter(new SensitiveDataFilter())
+				.setAccept(ContentType.JSON)
+				.setBody(payload)
+				.addFilter(new AuthTokenFilter(role))
+				.addFilter(new SensitiveDataFilter())
 				.addFilter(new AllureRestAssured())
 				// .log(LogDetail.URI)
 				// .log(LogDetail.METHOD)
@@ -67,7 +70,7 @@ public class SpecUtil {
 	public static RequestSpecification requestSpecWithAuth(Role role) {
 		RequestSpecification requsetSpecifcation = new RequestSpecBuilder()
 				.setBaseUri(ConfigManager.getProperty("BASE_URI")).setContentType(ContentType.JSON)
-				.setAccept(ContentType.JSON).addHeader("Authorization", AuthTokenProvider.getToken(role))
+				.setAccept(ContentType.JSON).addFilter(new AuthTokenFilter(role))
 				.addFilter(new SensitiveDataFilter())
 				.addFilter(new AllureRestAssured())
 				// .log(LogDetail.URI)

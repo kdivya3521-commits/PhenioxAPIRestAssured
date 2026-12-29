@@ -54,5 +54,11 @@ public class AuthTokenProvider {
 		tokenCache.put(role, token);
 		return token;
 	}
+	
+	public static synchronized String refreshToken(Role role) {
+	    tokenCache.remove(role); // 1. Delete the expired token from cache
+	    return getToken(role);   // 2. Call your existing getToken() to log in again and cache the new one
+	}
+
 
 }
